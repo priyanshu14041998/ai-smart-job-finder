@@ -1,0 +1,37 @@
+using JobFinder.Domain.Constants;
+using JobFinder.Domain.Entities;
+using JobFinder.Domain.Enums;
+
+namespace JobFinder.Infrastructure.Persistence;
+
+/// <summary>Reference data that ships with the schema. Values must be constant, or every migration would change them.</summary>
+internal static class SeedData
+{
+    private static readonly DateTime CreatedAt = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+
+    public static readonly Role[] Roles =
+    [
+        new() { Id = 1, Name = RoleNames.Admin, Description = "Manages users, companies, jobs and sources", CreatedAtUtc = CreatedAt },
+        new() { Id = 2, Name = RoleNames.User, Description = "Job seeker", CreatedAtUtc = CreatedAt },
+    ];
+
+    public static readonly CompanyCategory[] CompanyCategories =
+    [
+        new() { Id = 1, Name = "MNC", Type = CompanyCategoryType.Size, Description = "Multinational companies", CreatedAtUtc = CreatedAt },
+        new() { Id = 2, Name = "Mid-Sized", Type = CompanyCategoryType.Size, Description = "Mid-sized companies", CreatedAtUtc = CreatedAt },
+        new() { Id = 3, Name = "Startup", Type = CompanyCategoryType.Size, Description = "Startups and small companies", CreatedAtUtc = CreatedAt },
+        new() { Id = 4, Name = "Product-Based", Type = CompanyCategoryType.BusinessModel, Description = "Build and sell their own products", CreatedAtUtc = CreatedAt },
+        new() { Id = 5, Name = "Service-Based", Type = CompanyCategoryType.BusinessModel, Description = "Deliver IT services to clients", CreatedAtUtc = CreatedAt },
+    ];
+
+    // LinkedIn, Naukri and Indeed offer no open job-search API, so they are links that open a search on their own site.
+    public static readonly JobSource[] JobSources =
+    [
+        new() { Id = 1, Name = "Manual", Type = JobSourceType.Manual, IsEnabled = true, CreatedAtUtc = CreatedAt },
+        new() { Id = 2, Name = "Company Career Page", Type = JobSourceType.CompanyPortal, IsEnabled = true, CreatedAtUtc = CreatedAt },
+        new() { Id = 3, Name = "LinkedIn", Type = JobSourceType.SearchLink, BaseUrl = "https://www.linkedin.com/jobs/search/", IsEnabled = true, CreatedAtUtc = CreatedAt },
+        new() { Id = 4, Name = "Naukri", Type = JobSourceType.SearchLink, BaseUrl = "https://www.naukri.com/", IsEnabled = true, CreatedAtUtc = CreatedAt },
+        new() { Id = 5, Name = "Indeed", Type = JobSourceType.SearchLink, BaseUrl = "https://www.indeed.com/jobs", IsEnabled = true, CreatedAtUtc = CreatedAt },
+        new() { Id = 6, Name = "Google Jobs", Type = JobSourceType.SearchLink, BaseUrl = "https://www.google.com/search", IsEnabled = true, CreatedAtUtc = CreatedAt },
+    ];
+}
