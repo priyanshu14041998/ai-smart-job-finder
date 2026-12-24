@@ -2,7 +2,14 @@
 
 AI-based resume analyzer and job finder. ASP.NET Core (.NET 10) API, SQL Server and React.
 
-**Status:** Phase 1 of 6 is complete (architecture, database, authentication, roles). See [docs/phase-1.md](docs/phase-1.md).
+- Upload a PDF or DOCX resume and see matching jobs with an explained match percentage
+- Search about 1,000 current IT jobs in India, imported from official career pages
+- Get company recommendations per category
+- Analyze and tailor the resume with AI, which may only use facts the candidate confirms
+- Track saved jobs and applications, and prepare for interviews
+- Manage users, companies, jobs and sources as an administrator
+
+**Documentation:** [1 Foundation](docs/phase-1.md) · [2 Resume analysis](docs/phase-2.md) · [3 Job search](docs/phase-3.md) · [4 Matching and tailoring](docs/phase-4.md) · [5 Dashboards](docs/phase-5.md) · [6 Testing, security, deployment](docs/phase-6.md)
 
 ## Prerequisites
 
@@ -19,6 +26,7 @@ cd backend/src/JobFinder.API
 dotnet user-secrets set "Jwt:Key" "<at least 32 random characters>"
 dotnet user-secrets set "SeedAdmin:Email" "admin@jobfinder.local"
 dotnet user-secrets set "SeedAdmin:Password" "<a strong password>"
+dotnet user-secrets set "Gemini:ApiKey" "<key from https://aistudio.google.com/apikey>"  # Optional: turns on the AI features
 
 cd ../../../frontend
 npm install
@@ -33,7 +41,7 @@ npm install
 cd backend
 dotnet run --project src/JobFinder.API
 
-# Terminal 2: web app on http://localhost:5173
+# Terminal 2: web app on http://localhost:5174
 cd frontend
 npm run dev
 ```

@@ -9,7 +9,7 @@ public class GlobalExceptionHandler(IProblemDetailsService problems, ILogger<Glo
 {
     public async ValueTask<bool> TryHandleAsync(HttpContext context, Exception exception, CancellationToken ct)
     {
-        if (exception is OperationCanceledException && context.RequestAborted.IsCancellationRequested)
+        if (context.RequestAborted.IsCancellationRequested) // Whatever the exception: SQL Server reports a cancelled query as an SqlException.
             return true; // The client is gone; there is nobody to answer.
 
         var status = exception switch
@@ -19,6 +19,8 @@ public class GlobalExceptionHandler(IProblemDetailsService problems, ILogger<Glo
             ForbiddenException => StatusCodes.Status403Forbidden,
             NotFoundException => StatusCodes.Status404NotFound,
             ConflictException => StatusCodes.Status409Conflict,
+            ServiceUnavailableException => StatusCodes.Status503ServiceUnavailable,
+            BadHttpRequestException bad => bad.StatusCode, // For example, a body over the size limit.
             _ => StatusCodes.Status500InternalServerError,
         };
         if (status == StatusCodes.Status500InternalServerError)

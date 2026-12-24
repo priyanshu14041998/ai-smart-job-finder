@@ -25,6 +25,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, TimeProvider c
     public DbSet<Job> Jobs => Set<Job>();
     public DbSet<JobSkill> JobSkills => Set<JobSkill>();
     public DbSet<JobMatch> JobMatches => Set<JobMatch>();
+    public DbSet<JobSearch> JobSearches => Set<JobSearch>();
     public DbSet<SavedJob> SavedJobs => Set<SavedJob>();
     public DbSet<AppliedJob> AppliedJobs => Set<AppliedJob>();
     public DbSet<AiConversationHistory> AIConversationHistory => Set<AiConversationHistory>();

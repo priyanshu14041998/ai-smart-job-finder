@@ -6,10 +6,23 @@ import { useAuth } from '../hooks/useAuth.js'
 import { useSubmit } from '../hooks/useSubmit.js'
 import { ROLES } from '../utils/roles.js'
 
-const USER_LINKS = [{ to: '/dashboard', label: 'Dashboard' }]
+const USER_LINKS = [
+  { to: '/dashboard', label: 'Dashboard' },
+  { to: '/resumes', label: 'My resumes' },
+  { to: '/jobs', label: 'Jobs' },
+  { to: '/companies', label: 'Companies' },
+  { to: '/tracker', label: 'Saved and applied' },
+  { to: '/tailored', label: 'Tailored resumes' },
+  { to: '/assistant', label: 'Career assistant' },
+  { to: '/preferences', label: 'Preferences' },
+]
 const ADMIN_LINKS = [
   { to: '/admin', label: 'Overview' },
   { to: '/admin/users', label: 'Users' },
+  { to: '/admin/resumes', label: 'Resumes' },
+  { to: '/admin/companies', label: 'Companies' },
+  { to: '/admin/jobs', label: 'Jobs' },
+  { to: '/admin/sources', label: 'Job sources' },
 ]
 
 export default function AppLayout() {
@@ -39,7 +52,7 @@ export default function AppLayout() {
               <NavLink
                 key={to}
                 to={to}
-                end
+                end={to === '/admin'}
                 onClick={() => setIsMenuOpen(false)}
                 className={({ isActive }) =>
                   `rounded-lg px-3 py-2 text-sm font-semibold ${

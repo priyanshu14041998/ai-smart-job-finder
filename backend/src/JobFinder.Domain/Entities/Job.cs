@@ -38,7 +38,12 @@ public class Job : BaseEntity
     /// <summary>When the listing was last confirmed at its source; shown to users as "last updated".</summary>
     public DateTime LastVerifiedAtUtc { get; set; }
 
+    /// <summary>False when the listing is gone from its source. Maintained by the refresh.</summary>
     public bool IsActive { get; set; } = true;
+
+    /// <summary>Set by an admin; a refresh does not undo it.</summary>
+    public bool IsHidden { get; set; }
+
     public ICollection<JobSkill> JobSkills { get; } = [];
 }
 
@@ -66,6 +71,16 @@ public class JobMatch : BaseEntity
     public string? Explanation { get; set; }
     public List<string> MatchedSkills { get; set; } = [];
     public List<string> MissingSkills { get; set; } = [];
+}
+
+/// <summary>One job search by a user, for "recent searches" and the admin's activity report.</summary>
+public class JobSearch
+{
+    public int Id { get; set; }
+    public int UserId { get; set; }
+    public User User { get; set; } = null!;
+    public required string Query { get; set; }
+    public DateTime SearchedAtUtc { get; set; }
 }
 
 public class SavedJob

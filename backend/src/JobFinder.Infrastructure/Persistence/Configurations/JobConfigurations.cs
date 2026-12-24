@@ -14,7 +14,14 @@ internal class CompanyConfiguration : IEntityTypeConfiguration<Company>
         b.Property(x => x.CareersUrl).HasMaxLength(500);
         b.Property(x => x.Headquarters).HasMaxLength(200);
         b.HasIndex(x => x.Name).IsUnique();
-        b.HasMany(x => x.Categories).WithMany(x => x.Companies).UsingEntity(j => j.ToTable("CompanyCategoryAssignments"));
+        b.HasMany(x => x.Categories).WithMany(x => x.Companies).UsingEntity(j =>
+        {
+            j.ToTable("CompanyCategoryAssignments");
+            j.HasData(CompanySeed.CategoryAssignments);
+        });
+        b.Property(x => x.JobBoardToken).HasMaxLength(100);
+        b.HasOne(x => x.JobSource).WithMany().HasForeignKey(x => x.JobSourceId).OnDelete(DeleteBehavior.Restrict);
+        b.HasData(CompanySeed.Companies);
     }
 }
 
@@ -89,6 +96,16 @@ internal class JobMatchConfiguration : IEntityTypeConfiguration<JobMatch>
         b.HasIndex(x => new { x.ResumeId, x.OverallScore });
         b.HasOne(x => x.Resume).WithMany().HasForeignKey(x => x.ResumeId).OnDelete(DeleteBehavior.Cascade);
         b.HasOne(x => x.Job).WithMany().HasForeignKey(x => x.JobId).OnDelete(DeleteBehavior.Cascade);
+    }
+}
+
+internal class JobSearchConfiguration : IEntityTypeConfiguration<JobSearch>
+{
+    public void Configure(EntityTypeBuilder<JobSearch> b)
+    {
+        b.Property(x => x.Query).HasMaxLength(100);
+        b.HasIndex(x => new { x.UserId, x.SearchedAtUtc });
+        b.HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
     }
 }
 

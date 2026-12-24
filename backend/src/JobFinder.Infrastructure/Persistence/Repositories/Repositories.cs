@@ -1,6 +1,7 @@
 using JobFinder.Application.Admin;
 using JobFinder.Application.Common;
 using JobFinder.Application.Interfaces;
+using JobFinder.Application.Resumes;
 using JobFinder.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,6 +25,9 @@ public class UserRepository(AppDbContext db) : Repository<User>(db), IUserReposi
 
     public Task<User?> GetByIdWithRolesAsync(int id, CancellationToken ct = default) =>
         WithRoles.SingleOrDefaultAsync(u => u.Id == id, ct);
+
+    public Task<User?> GetWithPreferencesAsync(int id, CancellationToken ct = default) =>
+        Db.Users.Include(u => u.Profile).Include(u => u.Preference).SingleOrDefaultAsync(u => u.Id == id, ct);
 
     public Task<bool> EmailExistsAsync(string email, CancellationToken ct = default) =>
         Db.Users.AnyAsync(u => u.Email == email, ct);
@@ -69,6 +73,33 @@ public class RefreshTokenRepository(AppDbContext db) : Repository<RefreshToken>(
         Db.RefreshTokens
             .Where(t => t.UserId == userId && t.RevokedAtUtc == null)
             .ExecuteUpdateAsync(s => s.SetProperty(t => t.RevokedAtUtc, utcNow), ct);
+}
+
+public class ResumeRepository(AppDbContext db) : Repository<Resume>(db), IResumeRepository
+{
+    public Task<List<ResumeSummaryDto>> ListAsync(int userId, CancellationToken ct = default) =>
+        Db.Resumes
+            .Where(r => r.UserId == userId)
+            .OrderByDescending(r => r.Id)
+            .Select(r => new ResumeSummaryDto(
+                r.Id, r.OriginalFileName, r.FileSizeBytes, r.Status, r.CreatedAtUtc,
+                r.Analyses.OrderByDescending(a => a.Id).Select(a => (int?)a.OverallScore).FirstOrDefault()))
+            .ToListAsync(ct);
+
+    public Task<int> CountAsync(int userId, CancellationToken ct = default) =>
+        Db.Resumes.CountAsync(r => r.UserId == userId, ct);
+
+    public Task<Resume?> GetLatestAsync(int userId, CancellationToken ct = default) =>
+        Db.Resumes
+            .Include(r => r.Analyses.OrderByDescending(a => a.Id).Take(1))
+            .Where(r => r.UserId == userId)
+            .OrderByDescending(r => r.Id)
+            .FirstOrDefaultAsync(ct);
+
+    public Task<Resume?> GetWithLatestAnalysisAsync(int userId, int resumeId, CancellationToken ct = default) =>
+        Db.Resumes
+            .Include(r => r.Analyses.OrderByDescending(a => a.Id).Take(1))
+            .SingleOrDefaultAsync(r => r.Id == resumeId && r.UserId == userId, ct);
 }
 
 public class AdminStatsRepository(AppDbContext db) : IAdminStatsRepository

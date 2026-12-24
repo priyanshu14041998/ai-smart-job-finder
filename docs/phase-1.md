@@ -73,7 +73,7 @@ Errors use the standard problem-details format.
 
 | Step | Expected result |
 |---|---|
-| Open http://localhost:5173 and create an account | You land on the user dashboard |
+| Open http://localhost:5174 and create an account | You land on the user dashboard |
 | Reload the page | You stay signed in |
 | Open `/admin` as that user | You are sent back to `/dashboard` |
 | Sign in as the admin in a private window | The overview shows the system counts |
@@ -81,4 +81,4 @@ Errors use the standard problem-details format.
 | Reload the first window | That user is signed out |
 | Register the same email again | "An account with this email already exists." |
 
-Run `dotnet test` in `backend`: 18 tests should pass.
+Run `dotnet test` in `backend`: all tests should pass.

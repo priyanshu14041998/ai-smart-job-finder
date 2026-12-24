@@ -7,7 +7,7 @@ namespace JobFinder.Infrastructure.Persistence;
 /// <summary>Reference data that ships with the schema. Values must be constant, or every migration would change them.</summary>
 internal static class SeedData
 {
-    private static readonly DateTime CreatedAt = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+    internal static readonly DateTime CreatedAt = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
     public static readonly Role[] Roles =
     [
@@ -32,6 +32,10 @@ internal static class SeedData
         new() { Id = 3, Name = "LinkedIn", Type = JobSourceType.SearchLink, BaseUrl = "https://www.linkedin.com/jobs/search/", IsEnabled = true, CreatedAtUtc = CreatedAt },
         new() { Id = 4, Name = "Naukri", Type = JobSourceType.SearchLink, BaseUrl = "https://www.naukri.com/", IsEnabled = true, CreatedAtUtc = CreatedAt },
         new() { Id = 5, Name = "Indeed", Type = JobSourceType.SearchLink, BaseUrl = "https://www.indeed.com/jobs", IsEnabled = true, CreatedAtUtc = CreatedAt },
+        // Official career pages, read through the public APIs these recruiting systems provide for that purpose.
+        new() { Id = 7, Name = JobSourceNames.Greenhouse, Type = JobSourceType.Api, BaseUrl = "https://boards-api.greenhouse.io/", IsEnabled = true, CreatedAtUtc = CreatedAt },
+        new() { Id = 8, Name = JobSourceNames.Lever, Type = JobSourceType.Api, BaseUrl = "https://api.lever.co/", IsEnabled = true, CreatedAtUtc = CreatedAt },
+        new() { Id = 9, Name = JobSourceNames.SmartRecruiters, Type = JobSourceType.Api, BaseUrl = "https://api.smartrecruiters.com/", IsEnabled = true, CreatedAtUtc = CreatedAt },
         new() { Id = 6, Name = "Google Jobs", Type = JobSourceType.SearchLink, BaseUrl = "https://www.google.com/search", IsEnabled = true, CreatedAtUtc = CreatedAt },
     ];
 }

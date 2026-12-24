@@ -1,12 +1,17 @@
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using JobFinder.Application.Auth;
+using JobFinder.Application.Assistant;
+using JobFinder.Application.Interfaces;
+using JobFinder.Infrastructure.Jobs;
 using JobFinder.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace JobFinder.Tests;
 
@@ -26,6 +31,10 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         InitialCatalog = $"JobFinder_Test_{Guid.NewGuid():N}",
     }.ConnectionString;
 
+    public string StoragePath { get; } = Path.Combine(Path.GetTempPath(), $"jobfinder-test-{Guid.NewGuid():N}");
+
+    public FakeJobBoard Board { get; } = new();
+
     protected virtual int AuthRequestsPerMinute => 10_000;
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -37,6 +46,18 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("SeedAdmin:Email", AdminEmail);
         builder.UseSetting("SeedAdmin:Password", Password);
         builder.UseSetting("RateLimiting:AuthRequestsPerMinute", AuthRequestsPerMinute.ToString());
+        builder.UseSetting("RateLimiting:AiRequestsPerMinute", "3");
+        builder.UseSetting("Storage:ResumePath", StoragePath);
+        builder.UseSetting("JobSync:Enabled", "false");
+        // Tests must never contact the real AI service or career pages.
+        builder.ConfigureTestServices(services =>
+        {
+            services.AddSingleton<IResumeAnalyzer, FakeResumeAnalyzer>();
+            services.AddSingleton<IResumeTailor, FakeResumeTailor>();
+            services.AddSingleton<ICareerAssistant, FakeCareerAssistant>();
+            services.RemoveAll<IJobBoardClient>();
+            services.AddSingleton<IJobBoardClient>(Board);
+        });
     }
 
     public Task InitializeAsync()
@@ -48,6 +69,7 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     async Task IAsyncLifetime.DisposeAsync()
     {
         await WithDbAsync(db => db.Database.EnsureDeletedAsync());
+        if (Directory.Exists(StoragePath)) Directory.Delete(StoragePath, recursive: true);
         await DisposeAsync();
     }
 

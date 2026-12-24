@@ -9,3 +9,7 @@ dist/
 .env.*
 !.env.example
 appsettings.Local.json
+
+# Uploaded resumes (personal data)
+App_Data/
+publish/

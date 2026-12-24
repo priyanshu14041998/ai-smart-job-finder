@@ -35,6 +35,548 @@ namespace JobFinder.Infrastructure.Persistence.Migrations
                     b.HasIndex("CompaniesId");
 
                     b.ToTable("CompanyCategoryAssignments", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 1
+                        },
+                        new
+                        {
+                            CategoriesId = 5,
+                            CompaniesId = 1
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 2
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 2
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 3
+                        },
+                        new
+                        {
+                            CategoriesId = 5,
+                            CompaniesId = 3
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 4
+                        },
+                        new
+                        {
+                            CategoriesId = 5,
+                            CompaniesId = 4
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 5
+                        },
+                        new
+                        {
+                            CategoriesId = 5,
+                            CompaniesId = 5
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 6
+                        },
+                        new
+                        {
+                            CategoriesId = 5,
+                            CompaniesId = 6
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 7
+                        },
+                        new
+                        {
+                            CategoriesId = 5,
+                            CompaniesId = 7
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 8
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 8
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 9
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 9
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 10
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 10
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 11
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 11
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 12
+                        },
+                        new
+                        {
+                            CategoriesId = 5,
+                            CompaniesId = 12
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 13
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 13
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 14
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 14
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 15
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 15
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 16
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 16
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 17
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 17
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 18
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 18
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 19
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 19
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 20
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 20
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 21
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 21
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 22
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 22
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 23
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 23
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 24
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 24
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 25
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 25
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 26
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 26
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 27
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 27
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 28
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 28
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 29
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 29
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 30
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 30
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 31
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 31
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 32
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 32
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 33
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 33
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 34
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 34
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 35
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 35
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 36
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 36
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 37
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 37
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 38
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 38
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 39
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 39
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 40
+                        },
+                        new
+                        {
+                            CategoriesId = 5,
+                            CompaniesId = 40
+                        },
+                        new
+                        {
+                            CategoriesId = 3,
+                            CompaniesId = 41
+                        },
+                        new
+                        {
+                            CategoriesId = 5,
+                            CompaniesId = 41
+                        },
+                        new
+                        {
+                            CategoriesId = 3,
+                            CompaniesId = 42
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 42
+                        },
+                        new
+                        {
+                            CategoriesId = 3,
+                            CompaniesId = 43
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 43
+                        },
+                        new
+                        {
+                            CategoriesId = 3,
+                            CompaniesId = 44
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 44
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 45
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 45
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 46
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 46
+                        },
+                        new
+                        {
+                            CategoriesId = 1,
+                            CompaniesId = 47
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 47
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 48
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 48
+                        },
+                        new
+                        {
+                            CategoriesId = 2,
+                            CompaniesId = 49
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 49
+                        },
+                        new
+                        {
+                            CategoriesId = 3,
+                            CompaniesId = 50
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 50
+                        },
+                        new
+                        {
+                            CategoriesId = 3,
+                            CompaniesId = 51
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 51
+                        },
+                        new
+                        {
+                            CategoriesId = 3,
+                            CompaniesId = 52
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 52
+                        },
+                        new
+                        {
+                            CategoriesId = 3,
+                            CompaniesId = 53
+                        },
+                        new
+                        {
+                            CategoriesId = 4,
+                            CompaniesId = 53
+                        },
+                        new
+                        {
+                            CategoriesId = 3,
+                            CompaniesId = 54
+                        },
+                        new
+                        {
+                            CategoriesId = 5,
+                            CompaniesId = 54
+                        });
                 });
 
             modelBuilder.Entity("JobFinder.Domain.Entities.AiConversationHistory", b =>
@@ -150,6 +692,13 @@ namespace JobFinder.Infrastructure.Persistence.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<string>("JobBoardToken")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("JobSourceId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -164,10 +713,554 @@ namespace JobFinder.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("JobSourceId");
+
                     b.HasIndex("Name")
                         .IsUnique();
 
                     b.ToTable("Companies");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CareersUrl = "https://careers.smartrecruiters.com/Nagarro1",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "Nagarro1",
+                            JobSourceId = 9,
+                            Name = "Nagarro"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CareersUrl = "https://careers.smartrecruiters.com/BoschGroup",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "BoschGroup",
+                            JobSourceId = 9,
+                            Name = "Bosch"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CareersUrl = "https://careers.smartrecruiters.com/Experian",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "Experian",
+                            JobSourceId = 9,
+                            Name = "Experian"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CareersUrl = "https://careers.smartrecruiters.com/NielsenIQ",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "NielsenIQ",
+                            JobSourceId = 9,
+                            Name = "NielsenIQ"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CareersUrl = "https://careers.smartrecruiters.com/Sutherland",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "Sutherland",
+                            JobSourceId = 9,
+                            Name = "Sutherland"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CareersUrl = "https://careers.smartrecruiters.com/Endava",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "Endava",
+                            JobSourceId = 9,
+                            Name = "Endava"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CareersUrl = "https://careers.smartrecruiters.com/Version1",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "Version1",
+                            JobSourceId = 9,
+                            Name = "Version 1"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CareersUrl = "https://careers.smartrecruiters.com/Freshworks",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "Freshworks",
+                            JobSourceId = 9,
+                            Name = "Freshworks"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CareersUrl = "https://careers.smartrecruiters.com/WesternDigital",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "WesternDigital",
+                            JobSourceId = 9,
+                            Name = "Western Digital"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CareersUrl = "https://careers.smartrecruiters.com/Grab",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "Grab",
+                            JobSourceId = 9,
+                            Name = "Grab"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CareersUrl = "https://careers.smartrecruiters.com/Ubisoft2",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "Ubisoft2",
+                            JobSourceId = 9,
+                            Name = "Ubisoft"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CareersUrl = "https://careers.smartrecruiters.com/Collabera2",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "Collabera2",
+                            JobSourceId = 9,
+                            Name = "Collabera"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CareersUrl = "https://job-boards.greenhouse.io/okta",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "okta",
+                            JobSourceId = 7,
+                            Name = "Okta"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CareersUrl = "https://job-boards.greenhouse.io/mongodb",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "mongodb",
+                            JobSourceId = 7,
+                            Name = "MongoDB"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CareersUrl = "https://job-boards.greenhouse.io/zscaler",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "zscaler",
+                            JobSourceId = 7,
+                            Name = "Zscaler"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CareersUrl = "https://job-boards.greenhouse.io/purestorage",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "purestorage",
+                            JobSourceId = 7,
+                            Name = "Pure Storage"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CareersUrl = "https://job-boards.greenhouse.io/databricks",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "databricks",
+                            JobSourceId = 7,
+                            Name = "Databricks"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CareersUrl = "https://job-boards.greenhouse.io/stripe",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "stripe",
+                            JobSourceId = 7,
+                            Name = "Stripe"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CareersUrl = "https://job-boards.greenhouse.io/rubrik",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "rubrik",
+                            JobSourceId = 7,
+                            Name = "Rubrik"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CareersUrl = "https://job-boards.greenhouse.io/coupang",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "coupang",
+                            JobSourceId = 7,
+                            Name = "Coupang"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CareersUrl = "https://job-boards.greenhouse.io/celonis",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "celonis",
+                            JobSourceId = 7,
+                            Name = "Celonis"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            CareersUrl = "https://job-boards.greenhouse.io/gitlab",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "gitlab",
+                            JobSourceId = 7,
+                            Name = "GitLab"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            CareersUrl = "https://job-boards.greenhouse.io/twilio",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "twilio",
+                            JobSourceId = 7,
+                            Name = "Twilio"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            CareersUrl = "https://job-boards.greenhouse.io/elastic",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "elastic",
+                            JobSourceId = 7,
+                            Name = "Elastic"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            CareersUrl = "https://job-boards.greenhouse.io/commvault",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "commvault",
+                            JobSourceId = 7,
+                            Name = "Commvault"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            CareersUrl = "https://job-boards.greenhouse.io/toast",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "toast",
+                            JobSourceId = 7,
+                            Name = "Toast"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            CareersUrl = "https://job-boards.greenhouse.io/datadog",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "datadog",
+                            JobSourceId = 7,
+                            Name = "Datadog"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            CareersUrl = "https://job-boards.greenhouse.io/newrelic",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "newrelic",
+                            JobSourceId = 7,
+                            Name = "New Relic"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            CareersUrl = "https://job-boards.greenhouse.io/samsara",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "samsara",
+                            JobSourceId = 7,
+                            Name = "Samsara"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            CareersUrl = "https://job-boards.greenhouse.io/netskope",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "netskope",
+                            JobSourceId = 7,
+                            Name = "Netskope"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            CareersUrl = "https://job-boards.greenhouse.io/highradius",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "highradius",
+                            JobSourceId = 7,
+                            Name = "HighRadius"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            CareersUrl = "https://job-boards.greenhouse.io/inmobi",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "inmobi",
+                            JobSourceId = 7,
+                            Name = "InMobi"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            CareersUrl = "https://job-boards.greenhouse.io/pubmatic",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "pubmatic",
+                            JobSourceId = 7,
+                            Name = "PubMatic"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            CareersUrl = "https://job-boards.greenhouse.io/tide",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "tide",
+                            JobSourceId = 7,
+                            Name = "Tide"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            CareersUrl = "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "razorpaysoftwareprivatelimited",
+                            JobSourceId = 7,
+                            Name = "Razorpay"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            CareersUrl = "https://job-boards.greenhouse.io/truecaller",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "truecaller",
+                            JobSourceId = 7,
+                            Name = "Truecaller"
+                        },
+                        new
+                        {
+                            Id = 37,
+                            CareersUrl = "https://job-boards.greenhouse.io/groww",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "groww",
+                            JobSourceId = 7,
+                            Name = "Groww"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            CareersUrl = "https://job-boards.greenhouse.io/sumologic",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "sumologic",
+                            JobSourceId = 7,
+                            Name = "Sumo Logic"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            CareersUrl = "https://job-boards.greenhouse.io/druva",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "druva",
+                            JobSourceId = 7,
+                            Name = "Druva"
+                        },
+                        new
+                        {
+                            Id = 40,
+                            CareersUrl = "https://job-boards.greenhouse.io/turing",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "turing",
+                            JobSourceId = 7,
+                            Name = "Turing"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            CareersUrl = "https://job-boards.greenhouse.io/sigmoid",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "sigmoid",
+                            JobSourceId = 7,
+                            Name = "Sigmoid"
+                        },
+                        new
+                        {
+                            Id = 42,
+                            CareersUrl = "https://job-boards.greenhouse.io/hackerrank",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "hackerrank",
+                            JobSourceId = 7,
+                            Name = "HackerRank"
+                        },
+                        new
+                        {
+                            Id = 43,
+                            CareersUrl = "https://job-boards.greenhouse.io/yugabyte",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "yugabyte",
+                            JobSourceId = 7,
+                            Name = "Yugabyte"
+                        },
+                        new
+                        {
+                            Id = 44,
+                            CareersUrl = "https://job-boards.greenhouse.io/observeai",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "observeai",
+                            JobSourceId = 7,
+                            Name = "Observe.AI"
+                        },
+                        new
+                        {
+                            Id = 45,
+                            CareersUrl = "https://jobs.lever.co/paytm",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "paytm",
+                            JobSourceId = 8,
+                            Name = "Paytm"
+                        },
+                        new
+                        {
+                            Id = 46,
+                            CareersUrl = "https://jobs.lever.co/meesho",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "meesho",
+                            JobSourceId = 8,
+                            Name = "Meesho"
+                        },
+                        new
+                        {
+                            Id = 47,
+                            CareersUrl = "https://jobs.lever.co/veeva",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "veeva",
+                            JobSourceId = 8,
+                            Name = "Veeva Systems"
+                        },
+                        new
+                        {
+                            Id = 48,
+                            CareersUrl = "https://jobs.lever.co/zeta",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "zeta",
+                            JobSourceId = 8,
+                            Name = "Zeta"
+                        },
+                        new
+                        {
+                            Id = 49,
+                            CareersUrl = "https://jobs.lever.co/cred",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "cred",
+                            JobSourceId = 8,
+                            Name = "CRED"
+                        },
+                        new
+                        {
+                            Id = 50,
+                            CareersUrl = "https://jobs.lever.co/hevodata",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "hevodata",
+                            JobSourceId = 8,
+                            Name = "Hevo Data"
+                        },
+                        new
+                        {
+                            Id = 51,
+                            CareersUrl = "https://jobs.lever.co/mindtickle",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "mindtickle",
+                            JobSourceId = 8,
+                            Name = "Mindtickle"
+                        },
+                        new
+                        {
+                            Id = 52,
+                            CareersUrl = "https://jobs.lever.co/levelai",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "levelai",
+                            JobSourceId = 8,
+                            Name = "Level AI"
+                        },
+                        new
+                        {
+                            Id = 53,
+                            CareersUrl = "https://jobs.lever.co/fampay",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "fampay",
+                            JobSourceId = 8,
+                            Name = "FamPay"
+                        },
+                        new
+                        {
+                            Id = 54,
+                            CareersUrl = "https://jobs.lever.co/egen",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            JobBoardToken = "egen",
+                            JobSourceId = 8,
+                            Name = "Egen"
+                        });
                 });
 
             modelBuilder.Entity("JobFinder.Domain.Entities.CompanyCategory", b =>
@@ -348,6 +1441,9 @@ namespace JobFinder.Infrastructure.Persistence.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("bit");
+
                     b.Property<int>("JobSourceId")
                         .HasColumnType("int");
 
@@ -474,6 +1570,32 @@ namespace JobFinder.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("JobFinder.Domain.Entities.JobSearch", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Query")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("SearchedAtUtc")
+                        .HasColumnType("datetime2(3)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "SearchedAtUtc");
+
+                    b.ToTable("JobSearches");
+                });
+
             modelBuilder.Entity("JobFinder.Domain.Entities.JobSkill", b =>
                 {
                     b.Property<int>("JobId")
@@ -576,6 +1698,33 @@ namespace JobFinder.Infrastructure.Persistence.Migrations
                             IsEnabled = true,
                             Name = "Indeed",
                             Type = "SearchLink"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            BaseUrl = "https://boards-api.greenhouse.io/",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsEnabled = true,
+                            Name = "Greenhouse",
+                            Type = "Api"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            BaseUrl = "https://api.lever.co/",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsEnabled = true,
+                            Name = "Lever",
+                            Type = "Api"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            BaseUrl = "https://api.smartrecruiters.com/",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsEnabled = true,
+                            Name = "SmartRecruiters",
+                            Type = "Api"
                         },
                         new
                         {
@@ -1124,6 +2273,16 @@ namespace JobFinder.Infrastructure.Persistence.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("JobFinder.Domain.Entities.Company", b =>
+                {
+                    b.HasOne("JobFinder.Domain.Entities.JobSource", "JobSource")
+                        .WithMany()
+                        .HasForeignKey("JobSourceId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("JobSource");
+                });
+
             modelBuilder.Entity("JobFinder.Domain.Entities.CustomizedResume", b =>
                 {
                     b.HasOne("JobFinder.Domain.Entities.Job", "Job")
@@ -1178,6 +2337,17 @@ namespace JobFinder.Infrastructure.Persistence.Migrations
                     b.Navigation("Job");
 
                     b.Navigation("Resume");
+                });
+
+            modelBuilder.Entity("JobFinder.Domain.Entities.JobSearch", b =>
+                {
+                    b.HasOne("JobFinder.Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("JobFinder.Domain.Entities.JobSkill", b =>

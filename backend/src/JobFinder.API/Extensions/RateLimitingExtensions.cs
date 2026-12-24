@@ -5,20 +5,27 @@ namespace JobFinder.API.Extensions;
 
 public static class RateLimitingExtensions
 {
+    /// <summary>Slows down password guessing. Counted per IP address.</summary>
     public const string AuthPolicy = "auth";
 
-    /// <summary>Slows down password guessing: a fixed number of sign-in attempts per minute and IP address.</summary>
-    public static IServiceCollection AddAuthRateLimiting(this IServiceCollection services) =>
+    /// <summary>Protects the AI quota, which all users share. Counted per user.</summary>
+    public const string AiPolicy = "ai";
+
+    public static IServiceCollection AddRequestRateLimiting(this IServiceCollection services) =>
         services.AddRateLimiter(options =>
         {
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-            options.AddPolicy(AuthPolicy, context => RateLimitPartition.GetFixedWindowLimiter(
-                context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
-                _ => new FixedWindowRateLimiterOptions
-                {
-                    PermitLimit = context.RequestServices.GetRequiredService<IConfiguration>()
-                        .GetValue("RateLimiting:AuthRequestsPerMinute", 10),
-                    Window = TimeSpan.FromMinutes(1),
-                }));
+            options.AddPolicy(AuthPolicy, context => PerMinute(
+                context, context.Connection.RemoteIpAddress?.ToString() ?? "unknown", "AuthRequestsPerMinute", 10));
+            options.AddPolicy(AiPolicy, context => PerMinute(
+                context, context.User.GetUserId().ToString(), "AiRequestsPerMinute", 5));
+        });
+
+    private static RateLimitPartition<string> PerMinute(HttpContext context, string key, string setting, int fallback) =>
+        RateLimitPartition.GetFixedWindowLimiter(key, _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = context.RequestServices.GetRequiredService<IConfiguration>()
+                .GetValue($"RateLimiting:{setting}", fallback),
+            Window = TimeSpan.FromMinutes(1),
         });
 }

@@ -11,6 +11,13 @@ public class AdminTests(ApiFactory factory) : IClassFixture<ApiFactory>
     [Theory]
     [InlineData("/api/admin/dashboard")]
     [InlineData("/api/admin/users")]
+    [InlineData("/api/admin/companies")]
+    [InlineData("/api/admin/categories")]
+    [InlineData("/api/admin/job-sources")]
+    [InlineData("/api/admin/jobs")]
+    [InlineData("/api/admin/resumes")]
+    [InlineData("/api/admin/resumes/1/file")]
+    [InlineData("/api/admin/reports")]
     public async Task Admin_endpoints_are_closed_to_everyone_else(string url)
     {
         var (user, _) = await factory.SignUpAsync();
@@ -36,7 +43,7 @@ public class AdminTests(ApiFactory factory) : IClassFixture<ApiFactory>
 
         Assert.True(summary!.TotalUsers >= 2);
         Assert.True(summary.NewUsersLast7Days >= 2);
-        Assert.Equal(6, summary.EnabledJobSources);
+        Assert.Equal(9, summary.EnabledJobSources);
         Assert.Equal(0, summary.TotalResumes);
     }
 
