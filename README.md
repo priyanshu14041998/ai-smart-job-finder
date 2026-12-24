@@ -68,3 +68,7 @@ cd backend
 dotnet tool restore
 dotnet ef migrations add <Name> -p src/JobFinder.Infrastructure -s src/JobFinder.API -o Persistence/Migrations
 ```
+
+## Author
+
+Designed and developed by **Priyanshu Kumar** ([@priyanshu14041998](https://github.com/priyanshu14041998)).
