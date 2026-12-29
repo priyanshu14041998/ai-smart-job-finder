@@ -37,7 +37,7 @@ npm install
 ## Run
 
 ```powershell
-# Terminal 1: API on http://localhost:5080, Swagger at /swagger
+# Terminal 1: API on http://localhost:5081, Swagger at /swagger
 cd backend
 dotnet run --project src/JobFinder.API
 

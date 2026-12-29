@@ -13,3 +13,11 @@ appsettings.Local.json
 # Uploaded resumes (personal data)
 App_Data/
 publish/
+
+# Deployment secrets and output
+appsettings.Production.json
+*.publishSettings
+*.PublishSettings
+deploy/package/
+deploy/tools/
+deploy/live/

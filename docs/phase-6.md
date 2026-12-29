@@ -20,6 +20,8 @@ Before inviting real users, also add: email verification and password reset, a p
 
 ## Deploy
 
+For free hosting, follow [Put the project online for free](deploy-free.md). The steps below work on any server.
+
 The API serves the web app too, so there is one site to host.
 
 ```powershell
