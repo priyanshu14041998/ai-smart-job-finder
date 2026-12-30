@@ -44,7 +44,8 @@ public record JobRankingRow(
 public record JobPageDto(PagedResult<JobDto> Jobs, bool HasResume, DateTime? LastUpdatedAtUtc);
 
 public record OptionDto(int Id, string Name);
-public record SearchLinkDto(string Name, string Url);
+/// <param name="ForStartups">A site that lists only startup jobs.</param>
+public record SearchLinkDto(string Name, string Url, string Hint, bool ForStartups = false);
 public record JobFiltersDto(
     IReadOnlyList<OptionDto> Companies, IReadOnlyList<OptionDto> Categories,
     IReadOnlyList<string> Locations, IReadOnlyList<string> Skills, IReadOnlyList<string> RecentSearches);

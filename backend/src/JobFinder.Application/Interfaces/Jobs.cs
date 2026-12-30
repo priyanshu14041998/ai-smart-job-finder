@@ -8,6 +8,8 @@ public interface IJobRepository : IRepository<Job>
     /// <summary>All jobs that pass the filters, newest first.</summary>
     Task<List<JobRankingRow>> GetRankingRowsAsync(int userId, JobQuery query, CancellationToken ct = default);
     Task<List<JobDto>> GetJobsAsync(int userId, IReadOnlyCollection<int> jobIds, CancellationToken ct = default);
+    Task<List<OptionDto>> GetCategoriesAsync(CancellationToken ct = default);
+    Task<Dictionary<int, string>> GetTitlesAsync(IReadOnlyCollection<int> jobIds, CancellationToken ct = default);
     Task<string?> GetDescriptionAsync(int jobId, CancellationToken ct = default);
     Task<JobFiltersDto> GetFiltersAsync(int userId, CancellationToken ct = default);
     Task<List<CompanyInfo>> GetCompaniesAsync(CancellationToken ct = default);

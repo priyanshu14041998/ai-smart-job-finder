@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Alert from '../components/Alert.jsx'
 import JobCard from '../components/JobCard.jsx'
+import ListRange from '../components/ListRange.jsx'
 import NoResumeHint from '../components/NoResumeHint.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import Pagination from '../components/Pagination.jsx'
@@ -50,8 +51,8 @@ export default function JobsPage() {
         title="Jobs"
         description={
           data?.lastUpdatedAtUtc
-            ? `Current IT openings in India from official company career pages. Last updated ${formatDateTime(data.lastUpdatedAtUtc)}.`
-            : 'Current IT openings in India from official company career pages'
+            ? `Current IT openings in India from company career pages and job sites. Last updated ${formatDateTime(data.lastUpdatedAtUtc)}.`
+            : 'Current IT openings in India from company career pages and job sites'
         }
       />
       <div className="space-y-4">
@@ -119,28 +120,35 @@ export default function JobsPage() {
           </div>
         </section>
 
+        <SearchLinks search={get('search') || get('skill')} location={get('location')} />
+
         <Alert>{error}</Alert>
         {!data && !error && <Spinner />}
         {data && (
           <div aria-busy={isStale} className={`space-y-4 ${isStale ? 'opacity-50' : ''}`}>
             {!data.hasResume && <NoResumeHint />}
-            <div className="flex items-center justify-between text-sm text-muted">
-              <p>
-                {data.jobs.totalCount.toLocaleString()} {data.jobs.totalCount === 1 ? 'job' : 'jobs'}
-              </p>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
+              <ListRange
+                page={data.jobs.page}
+                pageSize={data.jobs.pageSize}
+                totalCount={data.jobs.totalCount}
+                noun="jobs"
+                onPageSizeChange={(size) => set('pageSize', size)}
+              />
               {query && (
                 <button type="button" className="cursor-pointer font-semibold text-brand hover:underline" onClick={() => setParams({})}>
                   Clear all filters
                 </button>
               )}
             </div>
+            <Pagination page={data.jobs.page} totalPages={data.jobs.totalPages} onChange={(page) => set('page', page)} />
             {data.jobs.items.map((job) => (
               <JobCard key={job.id} job={job} />
             ))}
             {data.jobs.totalCount === 0 && (
               <p className="card p-10 text-center text-sm text-muted">
                 {query
-                  ? 'No jobs match these filters. Try removing one, or search the sites below.'
+                  ? 'No jobs match these filters. Try removing one, or search the other job sites above.'
                   : 'The first job list is being downloaded. Please reload in a minute or two.'}
               </p>
             )}
@@ -154,7 +162,6 @@ export default function JobsPage() {
             />
           </div>
         )}
-        <SearchLinks search={get('search') || get('skill')} location={get('location')} />
       </div>
     </>
   )

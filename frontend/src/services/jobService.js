@@ -11,6 +11,6 @@ export const setApplication = (id, application) => api.put(`/jobs/${id}/applicat
 export const removeApplication = (id) => api.delete(`/jobs/${id}/application`)
 
 export const getDashboard = (signal) => data(api.get('/me/dashboard', { signal }))
-export const getCompanies = (signal) => data(api.get('/me/companies', { signal }))
+export const getCompanies = (params, signal) => data(api.get('/me/companies', { params, signal }))
 export const getPreferences = (signal) => data(api.get('/me/preferences', { signal }))
 export const updatePreferences = (preferences) => data(api.put('/me/preferences', preferences))

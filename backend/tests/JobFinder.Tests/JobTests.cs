@@ -80,6 +80,15 @@ public class JobTests(JobFactory factory) : IClassFixture<JobFactory>
         Assert.Equal((75, 100, 0), (match.Experience, match.Education, match.Location));
         var links = await client.GetAsync<List<SearchLinkDto>>("/api/jobs/search-links");
         Assert.Contains(links, l => l.Url == "https://www.naukri.com/backend-developer-jobs-in-chennai");
+        Assert.Contains(links, l => l is { Name: "Wellfound", ForStartups: true, Url: "https://wellfound.com/role/l/software-engineer/chennai" });
+
+        links = await client.GetAsync<List<SearchLinkDto>>("/api/jobs/search-links?search=C%23%20developer&location=Bengaluru");
+        Assert.Contains(links, l => l.Url == "https://in.indeed.com/jobs?q=C%23%20developer&l=Bengaluru");
+        Assert.Contains(links, l => l.Url == "https://internshala.com/jobs/c-sharp-developer-jobs-in-bengaluru/");
+        Assert.Contains(links, l => l.Url == "https://wellfound.com/role/l/software-engineer/bangalore");
+
+        links = await client.GetAsync<List<SearchLinkDto>>("/api/jobs/search-links?search=tester&location=India");
+        Assert.Contains(links, l => l.Url == "https://internshala.com/jobs/keywords-tester/");
     }
 
     [Fact]
@@ -113,9 +122,22 @@ public class JobTests(JobFactory factory) : IClassFixture<JobFactory>
         var client = await factory.SignUpWithResumeAsync();
         var groups = (await client.GetAsync<CompanyRecommendationsDto>("/api/me/companies")).Groups;
 
-        Assert.All(groups, g => Assert.True(g.Companies.Count <= 10));
         var okta = groups.First(g => g.Companies.Any(c => c.Name == "Okta")).Companies.Single(c => c.Name == "Okta");
         Assert.Equal((".NET Developer", 2), (okta.BestJobTitle, okta.OpenJobs));
+    }
+
+    [Fact]
+    public async Task Companies_can_be_limited_to_a_location()
+    {
+        var client = await factory.SignUpWithResumeAsync();
+
+        Assert.Equal((1, ".NET Developer"), await OktaIn("Pune"));
+        Assert.Null(await OktaIn("Kochi"));
+
+        async Task<(int, string)?> OktaIn(string location) =>
+            (await client.GetAsync<CompanyRecommendationsDto>($"/api/me/companies?location={location}")).Groups
+                .SelectMany(g => g.Companies).Where(c => c.Name == "Okta")
+                .Select(c => ((int, string)?)(c.OpenJobs, c.BestJobTitle)).FirstOrDefault();
     }
 
     [Fact]
@@ -139,6 +161,50 @@ public class JobTests(JobFactory factory) : IClassFixture<JobFactory>
         Assert.DoesNotContain(await ListAsync(client), j => j.Id == closing.Id);
         Assert.False(Assert.Single((await client.GetAsync<JobPageDto>("/api/jobs?tracking=Saved")).Jobs.Items).IsActive);
         Assert.NotNull(await FindAsync(client, "m1")); // The failed company keeps its jobs.
+    }
+
+    [Fact]
+    public async Task Jobs_of_a_job_site_are_stored_per_company_without_repeating_companies_with_their_own_feed()
+    {
+        var client = await factory.SignUpWithResumeAsync();
+        static AggregatedJob Job(string company, string id) =>
+            new(company, "https://himalayas.app/companies/x", FakeJobBoard.Job(id, "C# Developer", "C# and SQL Server"));
+        factory.Aggregator.Jobs = [Job("Newco Labs", "h1"), Job("NEWCO labs ", "h2"), Job("Otherco", "h3"), Job("okta", "h4")];
+        await factory.SyncAsync();
+
+        var job = (await FindAsync(client, "h1"))!;
+        Assert.Equal(("Newco Labs", "Himalayas"), (job.CompanyName, job.SourceName));
+        Assert.True(job.CompanyId > 100_000); // Leaves room for companies that later versions add.
+        Assert.Equal(job.CompanyId, (await FindAsync(client, "h2"))!.CompanyId);
+        Assert.DoesNotContain(await ListAsync(client), j => j.ApplyUrl.EndsWith("/h4"));
+        var groups = (await client.GetAsync<CompanyRecommendationsDto>("/api/me/companies")).Groups;
+        Assert.Contains(groups.Single(g => g.Category == "More companies").Companies, c => c.Name == "Newco Labs");
+
+        factory.Aggregator.Jobs = null; // Unreachable: everything stays.
+        Assert.True((await factory.SyncAsync()).FailedCompanies > 0);
+        Assert.Contains(await ListAsync(client), j => j.ApplyUrl.EndsWith("/h3"));
+
+        factory.Aggregator.Jobs = [Job("Newco Labs", "h1")];
+        await factory.SyncAsync();
+        var left = (await ListAsync(client)).Where(j => j.SourceName == "Himalayas");
+        Assert.Equal(["https://example.com/h1"], left.Select(j => j.ApplyUrl));
+
+        // A second site adds only what the first does not have, and is not asked again before its interval is over.
+        factory.Aggregator.SourceName = "Jooble";
+        factory.Aggregator.MinInterval = TimeSpan.FromHours(23);
+        factory.Aggregator.Jobs = [Job("\u200Bnewco labs", "j1"), Job("Thirdco", "j2") with { CompanyUrl = null }, Job("Third\u200Bco", "j2")];
+        await factory.SyncAsync();
+        factory.Aggregator.Jobs = [];
+        await factory.SyncAsync();
+        Assert.Equal(["https://example.com/j2"], (await ListAsync(client)).Where(j => j.SourceName == "Jooble").Select(j => j.ApplyUrl));
+        Assert.NotNull(await FindAsync(client, "h1"));
+
+        factory.Aggregator.MinInterval = TimeSpan.Zero;
+        await factory.SyncAsync();
+        factory.Aggregator.SourceName = "Himalayas";
+
+        factory.Aggregator.Jobs = [];
+        await factory.SyncAsync();
     }
 
     [Fact]

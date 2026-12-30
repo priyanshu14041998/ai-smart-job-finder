@@ -3,7 +3,7 @@
 AI-based resume analyzer and job finder. ASP.NET Core (.NET 10) API, SQL Server and React.
 
 - Upload a PDF or DOCX resume and see matching jobs with an explained match percentage
-- Search about 1,000 current IT jobs in India, imported from official career pages
+- Search about 5,600 current IT jobs in India, imported from official career pages and the Himalayas and Jooble job APIs
 - Get company recommendations per category
 - Analyze and tailor the resume with AI, which may only use facts the candidate confirms
 - Track saved jobs and applications, and prepare for interviews
@@ -27,6 +27,7 @@ dotnet user-secrets set "Jwt:Key" "<at least 32 random characters>"
 dotnet user-secrets set "SeedAdmin:Email" "admin@jobfinder.local"
 dotnet user-secrets set "SeedAdmin:Password" "<a strong password>"
 dotnet user-secrets set "Gemini:ApiKey" "<key from https://aistudio.google.com/apikey>"  # Optional: turns on the AI features
+dotnet user-secrets set "Jooble:ApiKey" "<key from https://in.jooble.org/api/about>"  # Optional: adds jobs from Jooble
 
 cd ../../../frontend
 npm install

@@ -11,7 +11,6 @@ if (-not (Test-Path "$package\JobFinder.API.dll")) { & "$PSScriptRoot\deploy.ps1
 if (-not (Test-Path $tunnel)) { throw "Download cloudflared-windows-amd64.exe from https://github.com/cloudflare/cloudflared/releases and save it as $tunnel" }
 if (Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) { throw "Port $port is in use. Is the site already live in another window?" }
 New-Item -ItemType Directory -Force $live | Out-Null
-Set-Content $log ''
 
 $env:ASPNETCORE_ENVIRONMENT = 'Production'
 $env:ASPNETCORE_URLS = $local
@@ -34,23 +33,32 @@ try {
     }
     if (-not $ready) { throw "The site did not start. See $live\api.log" }
 
-    $proxy = Start-Process $tunnel "tunnel --no-autoupdate --url $local --logfile `"$log`"" -NoNewWindow -PassThru -RedirectStandardError "$live\tunnel-console.log"
-    $url = $null
-    for ($i = 0; $i -lt 60 -and -not $url -and -not $proxy.HasExited; $i++) {
-        Start-Sleep 1
-        $url = [regex]::Match((Get-Content $log -Raw), 'https://[a-z0-9]+(-[a-z0-9]+)+\.trycloudflare\.com').Value
+    # A tunnel that is still running keeps its address, so the site can be updated without changing the link.
+    $urlFile = Join-Path $live 'url.txt'
+    $proxy = Get-Process cloudflared -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $tunnel } | Select-Object -First 1
+    if ($proxy -and (Test-Path $urlFile)) {
+        $url = (Get-Content $urlFile -Raw).Trim()
     }
-    if (-not $url) { throw "The tunnel did not start. See $live\tunnel-console.log" }
-    # Cloudflare can take up to about 15 minutes to publish a new address. Asked over HTTPS, because Windows would remember a "not found".
-    "Waiting for $url to start working (this can take up to 15 minutes)..."
-    $name = ([uri]$url).Host
-    $published = $false
-    for ($i = 0; $i -lt 90 -and -not $published -and -not $proxy.HasExited; $i++) {
-        Start-Sleep 10
-        try { $published = (Invoke-RestMethod "https://dns.google/resolve?name=$name&type=A" -TimeoutSec 8).Status -eq 0 } catch { }
+    else {
+        Set-Content $log ''
+        $proxy = Start-Process $tunnel "tunnel --no-autoupdate --url $local --logfile `"$log`"" -NoNewWindow -PassThru -RedirectStandardError "$live\tunnel-console.log"
+        $url = $null
+        for ($i = 0; $i -lt 60 -and -not $url -and -not $proxy.HasExited; $i++) {
+            Start-Sleep 1
+            $url = [regex]::Match((Get-Content $log -Raw), 'https://[a-z0-9]+(-[a-z0-9]+)+\.trycloudflare\.com').Value
+        }
+        if (-not $url) { throw "The tunnel did not start. See $live\tunnel-console.log" }
+        # Cloudflare can take up to about 15 minutes to publish a new address. Asked over HTTPS, because Windows would remember a "not found".
+        "Waiting for $url to start working (this can take up to 15 minutes)..."
+        $name = ([uri]$url).Host
+        $published = $false
+        for ($i = 0; $i -lt 90 -and -not $published -and -not $proxy.HasExited; $i++) {
+            Start-Sleep 10
+            try { $published = (Invoke-RestMethod "https://dns.google/resolve?name=$name&type=A" -TimeoutSec 8).Status -eq 0 } catch { }
+        }
+        if (-not $published) { throw 'Cloudflare did not publish the address. Start this script again.' }
+        Set-Content $urlFile $url
     }
-    if (-not $published) { throw 'Cloudflare did not publish the address. Start this script again.' }
-    Set-Content (Join-Path $live 'url.txt') $url
     $host.UI.RawUI.WindowTitle = 'JobFinder is LIVE - closing this window takes it offline'
     ''
     "  Your site is live:  $url"

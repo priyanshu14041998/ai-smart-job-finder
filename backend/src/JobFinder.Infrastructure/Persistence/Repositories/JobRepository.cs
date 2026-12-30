@@ -9,7 +9,9 @@ public class JobRepository(AppDbContext db) : Repository<Job>(db), IJobRepositor
 {
     private const int KeptSearchesPerUser = 50;
 
-    private IQueryable<Job> OpenJobs => Db.Jobs.Where(j => j.IsActive && !j.IsHidden && j.Company.IsActive && j.JobSource.IsEnabled);
+    // Reads over all jobs are plain scans of one table each, combined here. Joins, sorts and groups over that many rows need
+    // a memory grant, for which SQL Server on a small or busy machine can let a query wait for many seconds.
+    private IQueryable<Job> ListedJobs => Db.Jobs.Where(j => j.IsActive && !j.IsHidden);
 
     public async Task<List<JobRankingRow>> GetRankingRowsAsync(int userId, JobQuery q, CancellationToken ct = default)
     {
@@ -18,31 +20,60 @@ public class JobRepository(AppDbContext db) : Repository<Job>(db), IJobRepositor
         {
             JobTracking.Saved => Db.Jobs.Where(j => Db.SavedJobs.Any(s => s.UserId == userId && s.JobId == j.Id)),
             JobTracking.Applied => Db.Jobs.Where(j => Db.AppliedJobs.Any(a => a.UserId == userId && a.JobId == j.Id)),
-            _ => OpenJobs,
+            _ => ListedJobs,
         };
-        if (!string.IsNullOrEmpty(q.Search))
-            jobs = jobs.Where(j => j.Title.Contains(q.Search) || j.Company.Name.Contains(q.Search)
-                || j.JobSkills.Any(s => s.Skill.Name == q.Search));
         if (q.CompanyId is { } company) jobs = jobs.Where(j => j.CompanyId == company);
-        if (q.CategoryId is { } category) jobs = jobs.Where(j => j.Company.Categories.Any(c => c.Id == category));
         if (!string.IsNullOrEmpty(q.Location)) jobs = jobs.Where(j => j.Location!.Contains(q.Location));
-        if (!string.IsNullOrEmpty(q.Skill)) jobs = jobs.Where(j => j.JobSkills.Any(s => s.Skill.Name == q.Skill));
         if (q.MaxExperience is { } max) jobs = jobs.Where(j => j.MinExperienceYears == null || j.MinExperienceYears <= max);
 
-        // Joined and sorted here, not in SQL: sorting every job with its skills there needs a memory grant,
-        // for which a busy server lets the query wait for many seconds.
+        var search = q.Search ?? "";
         var rows = await jobs.Select(j => new
         {
-            j.Id, j.CompanyId, j.PostedAtUtc, j.MinExperienceYears, AsksForDegree = j.EducationRequirement != null, j.Location, j.WorkMode,
+            j.Id, j.CompanyId, j.JobSourceId, j.PostedAtUtc, j.MinExperienceYears, AsksForDegree = j.EducationRequirement != null,
+            j.Location, j.WorkMode, TitleMatches = j.Title.Contains(search),
         }).ToListAsync(ct);
-        var links = (await Db.JobSkills.Where(s => jobs.Any(j => j.Id == s.JobId)).Select(s => new { s.JobId, s.SkillId }).ToListAsync(ct))
-            .ToLookup(s => s.JobId, s => s.SkillId);
+
+        if (q.Tracking == JobTracking.All)
+        {
+            var (closedCompanies, disabledSources) = await GetUnlistedAsync(ct);
+            rows.RemoveAll(j => closedCompanies.Contains(j.CompanyId) || disabledSources.Contains(j.JobSourceId));
+        }
+        if (q.CategoryId is { } category)
+        {
+            var inCategory = await Db.Companies.Where(c => c.Categories.Any(x => x.Id == category)).Select(c => c.Id).ToHashSetAsync(ct);
+            rows.RemoveAll(j => !inCategory.Contains(j.CompanyId));
+        }
+
         var names = await Db.Skills.ToDictionaryAsync(s => s.Id, s => s.Name, ct);
+        var links = await GetSkillIdsAsync([.. rows.Select(j => j.Id)], ct);
+        bool Names(int jobId, string skill) =>
+            links[jobId].Any(id => names.TryGetValue(id, out var name) && name.Equals(skill, StringComparison.OrdinalIgnoreCase));
+
+        if (!string.IsNullOrEmpty(q.Skill)) rows.RemoveAll(j => !Names(j.Id, q.Skill));
+        if (search != "")
+        {
+            var named = await Db.Companies.Where(c => c.Name.Contains(search)).Select(c => c.Id).ToHashSetAsync(ct);
+            rows.RemoveAll(j => !j.TitleMatches && !named.Contains(j.CompanyId) && !Names(j.Id, search));
+        }
+
         return [.. rows
             .OrderByDescending(j => j.PostedAtUtc).ThenByDescending(j => j.Id)
             .Select(j => new JobRankingRow(
                 j.Id, j.CompanyId, j.PostedAtUtc, [.. links[j.Id].Where(names.ContainsKey).Select(id => names[id]).Order()],
                 j.MinExperienceYears, j.AsksForDegree, j.Location, j.WorkMode))];
+    }
+
+    /// <summary>The companies and sources that an admin has switched off.</summary>
+    private async Task<(HashSet<int> Companies, HashSet<int> Sources)> GetUnlistedAsync(CancellationToken ct) => (
+        await Db.Companies.Where(c => !c.IsActive).Select(c => c.Id).ToHashSetAsync(ct),
+        await Db.JobSources.Where(s => !s.IsEnabled).Select(s => s.Id).ToHashSetAsync(ct));
+
+    private async Task<ILookup<int, int>> GetSkillIdsAsync(HashSet<int> jobIds, CancellationToken ct)
+    {
+        const int MaxLookups = 200; // For more jobs, reading the whole narrow table is faster.
+        var query = jobIds.Count <= MaxLookups ? Db.JobSkills.Where(s => jobIds.Contains(s.JobId)) : Db.JobSkills;
+        return (await query.Select(s => new { s.JobId, s.SkillId }).ToListAsync(ct))
+            .Where(s => jobIds.Contains(s.JobId)).ToLookup(s => s.JobId, s => s.SkillId);
     }
 
     public Task<List<JobDto>> GetJobsAsync(int userId, IReadOnlyCollection<int> jobIds, CancellationToken ct = default) =>
@@ -60,17 +91,28 @@ public class JobRepository(AppDbContext db) : Repository<Job>(db), IJobRepositor
                 Db.AppliedJobs.Where(a => a.UserId == userId && a.JobId == j.Id).Select(a => a.Notes).FirstOrDefault()))
             .ToListAsync(ct);
 
+    public Task<List<OptionDto>> GetCategoriesAsync(CancellationToken ct = default) =>
+        Db.CompanyCategories.OrderBy(c => c.Id).Select(c => new OptionDto(c.Id, c.Name)).ToListAsync(ct);
+
+    public Task<Dictionary<int, string>> GetTitlesAsync(IReadOnlyCollection<int> jobIds, CancellationToken ct = default) =>
+        Db.Jobs.Where(j => jobIds.Contains(j.Id)).Select(j => new { j.Id, j.Title }).ToDictionaryAsync(j => j.Id, j => j.Title, ct);
+
     public Task<string?> GetDescriptionAsync(int jobId, CancellationToken ct = default) =>
         Db.Jobs.Where(j => j.Id == jobId).Select(j => (string?)j.Description).SingleOrDefaultAsync(ct);
 
     public async Task<JobFiltersDto> GetFiltersAsync(int userId, CancellationToken ct = default)
     {
-        var companies = await Db.Companies.Where(c => OpenJobs.Any(j => j.CompanyId == c.Id))
-            .OrderBy(c => c.Name).Select(c => new OptionDto(c.Id, c.Name)).ToListAsync(ct);
-        var categories = await Db.CompanyCategories.OrderBy(c => c.Id).Select(c => new OptionDto(c.Id, c.Name)).ToListAsync(ct);
-        var locations = await OpenJobs.Where(j => j.Location != null).Select(j => j.Location!).Distinct().ToListAsync(ct);
-        var skills = await OpenJobs.SelectMany(j => j.JobSkills).GroupBy(s => s.Skill.Name)
-            .OrderByDescending(g => g.Count()).Take(60).Select(g => g.Key).ToListAsync(ct);
+        var (closedCompanies, disabledSources) = await GetUnlistedAsync(ct);
+        var open = (await ListedJobs.Select(j => new { j.Id, j.CompanyId, j.JobSourceId, j.Location }).ToListAsync(ct))
+            .Where(j => !closedCompanies.Contains(j.CompanyId) && !disabledSources.Contains(j.JobSourceId)).ToList();
+        var hiring = open.Select(j => j.CompanyId).ToHashSet();
+        var companies = (await Db.Companies.Select(c => new OptionDto(c.Id, c.Name)).ToListAsync(ct))
+            .Where(c => hiring.Contains(c.Id)).OrderBy(c => c.Name, StringComparer.OrdinalIgnoreCase).ToList();
+        var categories = await GetCategoriesAsync(ct);
+        var locations = open.Where(j => j.Location != null).Select(j => j.Location!).Distinct();
+        var names = await Db.Skills.ToDictionaryAsync(s => s.Id, s => s.Name, ct);
+        var skills = (await GetSkillIdsAsync([.. open.Select(j => j.Id)], ct)).SelectMany(ids => ids)
+            .CountBy(id => id).OrderByDescending(s => s.Value).Take(60).Where(s => names.ContainsKey(s.Key)).Select(s => names[s.Key]);
         return new JobFiltersDto(
             companies, categories, [.. locations.SelectMany(l => l.Split(", ")).Distinct().Order()], [.. skills.Order()],
             await GetRecentSearchesAsync(userId, ct));

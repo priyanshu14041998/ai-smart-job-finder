@@ -18,6 +18,6 @@ publish/
 appsettings.Production.json
 *.publishSettings
 *.PublishSettings
-deploy/package/
+deploy/package*/
 deploy/tools/
 deploy/live/

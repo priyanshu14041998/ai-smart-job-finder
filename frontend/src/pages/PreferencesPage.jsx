@@ -49,7 +49,7 @@ export default function PreferencesPage() {
             name="roles"
             defaultValue={data.preferredRoles.join(', ')}
             placeholder=".NET Developer, Full Stack Developer"
-            hint="The first one is used for searches on LinkedIn, Naukri, Indeed and Google."
+            hint="The first one is used for searches on Naukri, Indeed, LinkedIn and other job sites."
           />
           <button type="submit" className="btn btn-primary" disabled={save.isPending || isSaved}>
             {isSaved ? 'Saved' : 'Save preferences'}

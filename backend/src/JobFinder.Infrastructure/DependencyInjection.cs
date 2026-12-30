@@ -54,6 +54,13 @@ public static class DependencyInjection
         AddJobBoard<GreenhouseClient>(services);
         AddJobBoard<LeverClient>(services);
         AddJobBoard<SmartRecruitersClient>(services);
+        AddJobBoard<AshbyClient>(services);
+        services.AddHttpClient<IJobAggregatorClient, HimalayasClient>(http => http.Timeout = TimeSpan.FromSeconds(60));
+        if (config["Jooble:ApiKey"] is { Length: > 0 } joobleKey)
+        {
+            services.AddSingleton(new JoobleKey(joobleKey));
+            services.AddHttpClient<IJobAggregatorClient, JoobleClient>(nameof(JoobleClient), http => http.Timeout = TimeSpan.FromSeconds(60));
+        }
 
         services.AddOptions<JwtOptions>()
             .Bind(config.GetSection(JwtOptions.SectionName)).ValidateDataAnnotations().ValidateOnStart();

@@ -125,6 +125,34 @@ public class SmartRecruitersClient(HttpClient http) : IJobBoardClient
     private record Sections(Section? CompanyDescription, Section? JobDescription, Section? Qualifications, Section? AdditionalInformation);
 }
 
+/// <summary>https://developers.ashbyhq.com/docs/public-job-posting-api</summary>
+public class AshbyClient(HttpClient http) : IJobBoardClient
+{
+    public string SourceName => JobSourceNames.Ashby;
+
+    public async Task<List<ImportedJob>> GetJobsAsync(string boardToken, IReadOnlySet<string> knownIds, CancellationToken ct)
+    {
+        var board = await http.GetFromJsonAsync<Board>(
+            $"https://api.ashbyhq.com/posting-api/job-board/{Uri.EscapeDataString(boardToken)}", BoardJson.CamelOptions, ct);
+        return [.. from job in board!.Jobs
+                   where job.IsListed != false && JobTextParser.IsItRole(job.Title)
+                   let places = string.Join(", ", new[] { job.Location }.Concat((job.SecondaryLocations ?? []).Select(l => l.Location)))
+                   let location = JobTextParser.IndianLocation(places) ?? JobTextParser.IndianLocation(job.Address?.PostalAddress?.AddressCountry)
+                   where location is not null
+                   select new ImportedJob(
+                       job.Id, job.Title.Trim(), location, job.JobUrl, job.PublishedAt?.UtcDateTime,
+                       job.IsRemote == true ? WorkMode.Remote : BoardText.WorkModeFrom(job.WorkplaceType),
+                       BoardText.EmploymentFrom(job.EmploymentType), BoardText.FromHtml(job.DescriptionHtml ?? ""))];
+    }
+
+    private record Board(List<Posting> Jobs);
+    private record Place(string? Location);
+    private record PostalAddress(string? AddressCountry);
+    private record Address(PostalAddress? PostalAddress);
+    private record Posting(string Id, string Title, string JobUrl, string? Location, List<Place>? SecondaryLocations, Address? Address,
+        string? WorkplaceType, bool? IsRemote, bool? IsListed, string? EmploymentType, DateTimeOffset? PublishedAt, string? DescriptionHtml);
+}
+
 internal static class BoardJson
 {
     public static readonly JsonSerializerOptions Options = new() { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };

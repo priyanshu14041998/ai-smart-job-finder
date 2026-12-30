@@ -34,6 +34,7 @@ public class JobRulesTests
 
     [Theory]
     [InlineData("Bangalore, Karnataka", "Bengaluru")]
+    [InlineData("Secunderabad", "Hyderabad")]
     [InlineData("Pune / Gurgaon", "Pune, Gurugram")]
     [InlineData("Remote - India", "India")]
     [InlineData("Indianapolis, IN", null)]

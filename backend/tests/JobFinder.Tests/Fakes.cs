@@ -19,6 +19,15 @@ public class FakeJobBoard : IJobBoardClient
         id, title, location, $"https://example.com/{id}", new DateTime(2026, 12, 20, 0, 0, 0, DateTimeKind.Utc).AddDays(-daysOld), null, null, description);
 }
 
+public class FakeJobAggregator : IJobAggregatorClient
+{
+    /// <summary>Null makes the site unreachable.</summary>
+    public List<AggregatedJob>? Jobs { get; set; } = [];
+    public string SourceName { get; set; } = JobSourceNames.Himalayas;
+    public TimeSpan MinInterval { get; set; }
+    public Task<List<AggregatedJob>> GetJobsAsync(CancellationToken ct) => Task.FromResult(Jobs ?? throw new HttpRequestException("down"));
+}
+
 /// <summary>Mixes true statements with invented ones, as a careless AI would.</summary>
 public class FakeResumeTailor : IResumeTailor
 {

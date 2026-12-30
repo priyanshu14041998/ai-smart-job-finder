@@ -17,6 +17,23 @@ export function JobFacts({ job }) {
   return <p className="text-sm text-muted">{facts.join(' · ')}</p>
 }
 
+// Himalayas allows showing its jobs on the condition that it is named with a link and its apply link is used.
+// Jooble is treated the same way.
+const isFromJobSite = (job) => ['Himalayas', 'Jooble'].includes(job.sourceName)
+
+export const hasOnlyPreview = (job) => job.sourceName === 'Jooble'
+
+export const applyLabel = (job) => (isFromJobSite(job) ? `Apply on ${job.sourceName}` : 'Apply on company site')
+
+export function SourceName({ job }) {
+  if (!isFromJobSite(job)) return job.sourceName
+  return (
+    <a href={job.applyUrl} target="_blank" rel="noreferrer" className="font-semibold text-brand hover:underline">
+      {job.sourceName}
+    </a>
+  )
+}
+
 export default function JobCard({ job, children }) {
   const known = new Set(job.match?.matchedSkills)
   // Skills the user has come first, so the overlap is visible even when the list is cut.
@@ -32,7 +49,7 @@ export default function JobCard({ job, children }) {
           </h3>
           <p className="mt-0.5 text-sm">
             <span className="font-semibold">{job.companyName}</span>
-            <span className="text-muted"> · {job.companyCategories.join(', ')}</span>
+            {job.companyCategories.length > 0 && <span className="text-muted"> · {job.companyCategories.join(', ')}</span>}
           </p>
         </div>
         <MatchBadge match={job.match} />
@@ -46,16 +63,18 @@ export default function JobCard({ job, children }) {
           {skills.length > MAX_SKILLS && <p className="mt-1.5 text-xs text-muted">and {skills.length - MAX_SKILLS} more</p>}
         </div>
       )}
-      {!job.isActive && <p className="mt-3 text-sm font-semibold text-red-800">This job is no longer listed by the company.</p>}
+      {!job.isActive && <p className="mt-3 text-sm font-semibold text-red-800">This job is no longer listed.</p>}
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <Link to={`/jobs/${job.id}`} className="btn btn-primary">
           View details
         </Link>
         <SaveButton job={job} />
         <a href={job.applyUrl} target="_blank" rel="noreferrer" className="btn btn-secondary">
-          Apply on company site
+          {applyLabel(job)}
         </a>
-        <span className="text-xs text-muted">via {job.sourceName}</span>
+        <span className="text-xs text-muted">
+          via <SourceName job={job} />
+        </span>
       </div>
       {children}
     </article>

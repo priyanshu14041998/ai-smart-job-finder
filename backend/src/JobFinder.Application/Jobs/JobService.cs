@@ -11,7 +11,7 @@ public interface IJobService
     Task<JobDetailDto> GetAsync(int userId, int jobId, CancellationToken ct = default);
     Task<JobFiltersDto> GetFiltersAsync(int userId, CancellationToken ct = default);
     Task<IReadOnlyList<SearchLinkDto>> GetSearchLinksAsync(int userId, string? search, string? location, CancellationToken ct = default);
-    Task<CompanyRecommendationsDto> RecommendCompaniesAsync(int userId, CancellationToken ct = default);
+    Task<CompanyRecommendationsDto> RecommendCompaniesAsync(int userId, string? location = null, CancellationToken ct = default);
     Task<UserDashboardDto> GetDashboardAsync(int userId, CancellationToken ct = default);
     Task SetSavedAsync(int userId, int jobId, bool isSaved, CancellationToken ct = default);
     Task SetApplicationAsync(int userId, int jobId, SetApplicationRequest request, CancellationToken ct = default);
@@ -22,7 +22,7 @@ public class JobService(
     IJobRepository jobs, IResumeRepository resumes, IUserRepository users, IUnitOfWork unitOfWork, TimeProvider clock) : IJobService
 {
     private const int GoodMatch = 60;
-    private const int CompaniesPerCategory = 10;
+    private const string Uncategorized = "More companies";
 
     private DateTime UtcNow => clock.GetUtcNow().UtcDateTime;
 
@@ -61,20 +61,30 @@ public class JobService(
         var what = FirstText(search, user?.Preference?.PreferredRoles.FirstOrDefault(), "software developer");
         var where = FirstText(location, user?.Preference?.PreferredLocations.FirstOrDefault(), "India");
         string q = Uri.EscapeDataString(what), l = Uri.EscapeDataString(where);
+        var inIndia = where.Equals("India", StringComparison.OrdinalIgnoreCase);
         static string Slug(string s) => string.Join('-',
             s.ToLowerInvariant().Replace("#", " sharp").Replace("+", " plus")
                 .Split([.. " .,/&-"], StringSplitOptions.RemoveEmptyEntries).Select(Uri.EscapeDataString));
 
         return
         [
-            new("LinkedIn", $"https://www.linkedin.com/jobs/search/?keywords={q}&location={l}"),
-            new("Naukri", $"https://www.naukri.com/{Slug(what)}-jobs-in-{Slug(where)}"),
-            new("Indeed", $"https://in.indeed.com/jobs?q={q}&l={l}"),
-            new("Google Jobs", $"https://www.google.com/search?q={q}+jobs+in+{l}&udm=8"),
+            new("Naukri", $"https://www.naukri.com/{Slug(what)}-jobs-in-{Slug(where)}", "India's largest job site"),
+            new("Indeed", $"https://in.indeed.com/jobs?q={q}&l={l}", "All kinds of companies"),
+            new("LinkedIn", $"https://www.linkedin.com/jobs/search/?keywords={q}&location={l}", "Jobs and recruiters"),
+            new("Foundit", $"https://www.foundit.in/srp/results?query={q}&locations={l}", "Formerly Monster India"),
+            new("Hirist", $"https://www.hirist.com/k/{Slug(what)}-jobs-in-{Slug(where)}", "Only tech jobs"),
+            new("Internshala", inIndia
+                ? $"https://internshala.com/jobs/keywords-{q}/"
+                : $"https://internshala.com/jobs/{Slug(what)}-jobs-in-{Slug(where)}/", "Freshers and internships"),
+            new("Google Jobs", $"https://www.google.com/search?q={q}+jobs+in+{l}&udm=8", "Many job sites at once"),
+            // These have fixed pages instead of a free search, so the job title is not passed on.
+            new("Wellfound", $"https://wellfound.com/role/l/software-engineer/{(where == "Bengaluru" ? "bangalore" : Slug(where))}", "Software jobs at startups", true),
+            new("Y Combinator", "https://www.ycombinator.com/jobs/role/software-engineer/india", "Startups funded by Y Combinator", true),
+            new("Top Startups", $"https://topstartups.io/jobs/?job_location={l}", "Funded startups, all roles", true),
         ];
     }
 
-    public async Task<CompanyRecommendationsDto> RecommendCompaniesAsync(int userId, CancellationToken ct = default)
+    public async Task<CompanyRecommendationsDto> RecommendCompaniesAsync(int userId, string? location = null, CancellationToken ct = default)
     {
         var lastUpdated = await jobs.GetLastUpdatedAsync(ct);
         var candidate = await GetCandidateAsync(userId, ct);
@@ -82,21 +92,21 @@ public class JobService(
 
         var companies = (await jobs.GetCompaniesAsync(ct)).ToDictionary(c => c.Id);
         // Based on open jobs only: a company is as good as its three best openings for this person.
-        var scored = Rank(await jobs.GetRankingRowsAsync(userId, new JobQuery(), ct), candidate, JobSort.BestMatch)
+        var scored = Rank(await jobs.GetRankingRowsAsync(userId, new JobQuery(Location: location), ct), candidate, JobSort.BestMatch)
             .Where(r => companies.ContainsKey(r.Row.CompanyId))
             .GroupBy(r => r.Row.CompanyId)
             .Select(g => (Company: companies[g.Key], Open: g.Count(), Best: g.First(), Score: g.Take(3).Average(r => r.Match?.Overall ?? 0)))
             .Where(c => c.Score > 0)
             .OrderByDescending(c => c.Score).ThenByDescending(c => c.Open)
             .ToList();
-        var titles = (await jobs.GetJobsAsync(userId, [.. scored.Select(c => c.Best.Row.Id)], ct)).ToDictionary(j => j.Id, j => j.Title);
+        var titles = await jobs.GetTitlesAsync([.. scored.Select(c => c.Best.Row.Id)], ct);
 
-        var filters = await jobs.GetFiltersAsync(userId, ct);
-        var groups = filters.Categories.Select(category => new CompanyGroupDto(category.Name,
-            [.. scored.Where(c => c.Company.Categories.Contains(category.Name)).Take(CompaniesPerCategory)
+        var categories = await jobs.GetCategoriesAsync(ct);
+        var groups = categories.Select(c => c.Name).Append(Uncategorized).Select(category => new CompanyGroupDto(category,
+            [.. scored.Where(c => c.Company.Categories.Contains(category) || (category == Uncategorized && c.Company.Categories.Count == 0))
                 .Select(c => new CompanyRecommendationDto(
                     c.Company.Id, c.Company.Name, c.Company.Categories, c.Company.CareersUrl, c.Open,
-                    c.Best.Match!.Overall, c.Best.Row.Id, titles[c.Best.Row.Id]))]));
+                    c.Best.Match!.Overall, c.Best.Row.Id, titles[c.Best.Row.Id]))])).Where(g => g.Category != Uncategorized || g.Companies.Count > 0);
         return new CompanyRecommendationsDto(true, lastUpdated, [.. groups]);
     }
 

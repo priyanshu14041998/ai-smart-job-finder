@@ -69,7 +69,11 @@ internal class JobConfiguration : IEntityTypeConfiguration<Job>
         b.Property(x => x.SalaryCurrency).HasMaxLength(3).IsUnicode(false).IsFixedLength();
         b.Property(x => x.ApplyUrl).HasMaxLength(2000);
         b.HasIndex(x => new { x.JobSourceId, x.ExternalId }).IsUnique().HasFilter("[ExternalId] IS NOT NULL");
-        b.HasIndex(x => new { x.IsActive, x.PostedAtUtc });
+        // Holds all that ranking and filtering need, so that they do not read the long descriptions.
+        b.HasIndex(x => new { x.IsActive, x.PostedAtUtc }).IncludeProperties(x => new
+        {
+            x.IsHidden, x.CompanyId, x.JobSourceId, x.Title, x.Location, x.WorkMode, x.MinExperienceYears, x.EducationRequirement,
+        });
         b.HasOne(x => x.Company).WithMany(x => x.Jobs).HasForeignKey(x => x.CompanyId).OnDelete(DeleteBehavior.Restrict);
         b.HasOne(x => x.JobSource).WithMany().HasForeignKey(x => x.JobSourceId).OnDelete(DeleteBehavior.Restrict);
     }

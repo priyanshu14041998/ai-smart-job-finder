@@ -34,6 +34,7 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     public string StoragePath { get; } = Path.Combine(Path.GetTempPath(), $"jobfinder-test-{Guid.NewGuid():N}");
 
     public FakeJobBoard Board { get; } = new();
+    public FakeJobAggregator Aggregator { get; } = new();
 
     protected virtual int AuthRequestsPerMinute => 10_000;
 
@@ -57,6 +58,8 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
             services.AddSingleton<ICareerAssistant, FakeCareerAssistant>();
             services.RemoveAll<IJobBoardClient>();
             services.AddSingleton<IJobBoardClient>(Board);
+            services.RemoveAll<IJobAggregatorClient>();
+            services.AddSingleton<IJobAggregatorClient>(Aggregator);
         });
     }
 

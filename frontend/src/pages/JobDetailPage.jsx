@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import Alert from '../components/Alert.jsx'
 import ApplicationForm from '../components/ApplicationForm.jsx'
-import { JobFacts } from '../components/JobCard.jsx'
+import { applyLabel, hasOnlyPreview, JobFacts, SourceName } from '../components/JobCard.jsx'
 import NoResumeHint from '../components/NoResumeHint.jsx'
 import SaveButton from '../components/SaveButton.jsx'
 import Spinner from '../components/Spinner.jsx'
@@ -89,17 +89,19 @@ export default function JobDetailPage() {
                 <Link to={`/jobs?companyId=${job.companyId}`} className="text-brand hover:underline">
                   {job.companyName}
                 </Link>
-                <span className="font-normal text-muted"> · {job.companyCategories.join(', ')}</span>
+                {job.companyCategories.length > 0 && (
+                  <span className="font-normal text-muted"> · {job.companyCategories.join(', ')}</span>
+                )}
               </p>
               <div className="mt-2">
                 <JobFacts job={job} />
               </div>
               {!job.isActive && (
-                <p className="mt-3 text-sm font-semibold text-red-800">This job is no longer listed by the company.</p>
+                <p className="mt-3 text-sm font-semibold text-red-800">This job is no longer listed.</p>
               )}
               <div className="mt-5 flex flex-wrap gap-2">
                 <a href={job.applyUrl} target="_blank" rel="noreferrer" className="btn btn-primary" onClick={() => setIsTracking(true)}>
-                  Apply on company site
+                  {applyLabel(job)}
                 </a>
                 <button type="button" className="btn btn-secondary" disabled={tailor.isPending} onClick={tailor.submit}>
                   {tailor.isPending ? 'Tailoring, up to a minute…' : 'Tailor my resume'}
@@ -126,10 +128,20 @@ export default function JobDetailPage() {
               )}
             </header>
             <section className="card p-6">
-              <h2 className="font-bold">Job description</h2>
+              <h2 className="font-bold">{hasOnlyPreview(job) ? 'Short preview' : 'Job description'}</h2>
+              {hasOnlyPreview(job) && (
+                <p className="mt-2 text-sm text-muted">
+                  Jooble shares only a few lines of each job, so the match is a rough estimate. Open the job on Jooble to read all of it. For a
+                  better tailored resume, copy the full text into{' '}
+                  <Link to="/tailored" className="font-semibold text-brand hover:underline">
+                    Tailored resumes
+                  </Link>
+                  .
+                </p>
+              )}
               <p className="mt-3 text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap">{data.description}</p>
               <p className="mt-6 border-t border-line pt-4 text-xs text-muted">
-                Source: {job.sourceName}. Last checked {formatDateTime(job.lastVerifiedAtUtc)}.
+                Source: <SourceName job={job} />. Last checked {formatDateTime(job.lastVerifiedAtUtc)}.
               </p>
             </section>
           </div>

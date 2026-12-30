@@ -36,6 +36,11 @@ internal static class SeedData
         new() { Id = 7, Name = JobSourceNames.Greenhouse, Type = JobSourceType.Api, BaseUrl = "https://boards-api.greenhouse.io/", IsEnabled = true, CreatedAtUtc = CreatedAt },
         new() { Id = 8, Name = JobSourceNames.Lever, Type = JobSourceType.Api, BaseUrl = "https://api.lever.co/", IsEnabled = true, CreatedAtUtc = CreatedAt },
         new() { Id = 9, Name = JobSourceNames.SmartRecruiters, Type = JobSourceType.Api, BaseUrl = "https://api.smartrecruiters.com/", IsEnabled = true, CreatedAtUtc = CreatedAt },
+        new() { Id = 10, Name = JobSourceNames.Ashby, Type = JobSourceType.Api, BaseUrl = "https://api.ashbyhq.com/", IsEnabled = true, CreatedAtUtc = CreatedAt },
+        // A job site that lists many companies and allows others to show its jobs, with a link back.
+        new() { Id = 11, Name = JobSourceNames.Himalayas, Type = JobSourceType.Aggregator, BaseUrl = "https://himalayas.app/", IsEnabled = true, CreatedAtUtc = CreatedAt },
+        // Used only when Jooble:ApiKey is set.
+        new() { Id = 12, Name = JobSourceNames.Jooble, Type = JobSourceType.Aggregator, BaseUrl = "https://in.jooble.org/", IsEnabled = true, CreatedAtUtc = CreatedAt },
         new() { Id = 6, Name = "Google Jobs", Type = JobSourceType.SearchLink, BaseUrl = "https://www.google.com/search", IsEnabled = true, CreatedAtUtc = CreatedAt },
     ];
 }

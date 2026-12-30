@@ -43,7 +43,7 @@ public class AdminTests(ApiFactory factory) : IClassFixture<ApiFactory>
 
         Assert.True(summary!.TotalUsers >= 2);
         Assert.True(summary.NewUsersLast7Days >= 2);
-        Assert.Equal(9, summary.EnabledJobSources);
+        Assert.Equal(12, summary.EnabledJobSources);
         Assert.Equal(0, summary.TotalResumes);
     }
 

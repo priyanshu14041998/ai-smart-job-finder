@@ -2,10 +2,10 @@
 #   deploy\deploy.ps1 -BuildOnly
 #   deploy\deploy.ps1 -PublishSettings "$HOME\Downloads\site.publishSettings"
 # Settings and passwords for the live site come from deploy\appsettings.Production.json, which Git ignores.
-param([string]$PublishSettings, [switch]$BuildOnly)
+param([string]$PublishSettings, [switch]$BuildOnly, [string]$PackageName = 'package')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
-$package = Join-Path $PSScriptRoot 'package'
+$package = Join-Path $PSScriptRoot $PackageName
 $settings = Join-Path $PSScriptRoot 'appsettings.Production.json'
 function Assert-Success($step) { if ($LASTEXITCODE -ne 0) { throw "$step failed." } }
 

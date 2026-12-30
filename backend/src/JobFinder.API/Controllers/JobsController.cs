@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using JobFinder.API.Extensions;
 using JobFinder.Application.Jobs;
 using JobFinder.Application.Profile;
@@ -65,8 +66,8 @@ public class MeController(IJobService jobs, IProfileService profile) : Controlle
     public async Task<ActionResult<UserDashboardDto>> Dashboard(CancellationToken ct) => await jobs.GetDashboardAsync(User.GetUserId(), ct);
 
     [HttpGet("companies")]
-    public async Task<ActionResult<CompanyRecommendationsDto>> Companies(CancellationToken ct) =>
-        await jobs.RecommendCompaniesAsync(User.GetUserId(), ct);
+    public async Task<ActionResult<CompanyRecommendationsDto>> Companies([StringLength(100)] string? location, CancellationToken ct) =>
+        await jobs.RecommendCompaniesAsync(User.GetUserId(), location, ct);
 
     [HttpGet("preferences")]
     public async Task<ActionResult<PreferencesDto>> Preferences(CancellationToken ct) => await profile.GetAsync(User.GetUserId(), ct);

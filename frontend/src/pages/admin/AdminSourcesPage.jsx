@@ -9,7 +9,13 @@ import { useSubmit } from '../../hooks/useSubmit.js'
 import { getJobSources, setJobSourceEnabled, syncJobs } from '../../services/adminService.js'
 import { formatDateTime } from '../../utils/format.js'
 
-const TYPES = { Api: 'Read automatically', SearchLink: 'Search link', CompanyPortal: 'Career page', Manual: 'Entered by admins' }
+const TYPES = {
+  Api: 'Read automatically',
+  Aggregator: 'Job site with many companies',
+  SearchLink: 'Search link',
+  CompanyPortal: 'Career page',
+  Manual: 'Entered by admins',
+}
 
 export default function AdminSourcesPage() {
   const { data, error, reload } = useLoad(getJobSources)
@@ -27,7 +33,7 @@ export default function AdminSourcesPage() {
     { label: 'Source', render: (s) => <span className="font-semibold">{s.name}</span> },
     { label: 'Type', render: (s) => TYPES[s.type] },
     { label: 'Active jobs', render: (s) => s.activeJobs.toLocaleString() },
-    { label: 'Last refreshed', render: (s) => (s.type === 'Api' ? formatDateTime(s.lastSyncedAtUtc) : '–') },
+    { label: 'Last refreshed', render: (s) => (['Api', 'Aggregator'].includes(s.type) ? formatDateTime(s.lastSyncedAtUtc) : '–') },
     { label: 'Status', render: (s) => <StatusPill isOn={s.isEnabled} on="Enabled" off="Disabled" /> },
     {
       label: 'Actions',

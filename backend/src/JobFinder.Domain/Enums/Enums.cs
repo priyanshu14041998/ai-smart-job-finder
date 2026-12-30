@@ -10,7 +10,7 @@ public enum SkillSource { Resume, Manual }
 
 public enum CompanyCategoryType { Size, BusinessModel }
 
-public enum JobSourceType { Manual, Api, SearchLink, CompanyPortal }
+public enum JobSourceType { Manual, Api, SearchLink, CompanyPortal, Aggregator }
 
 public enum EmploymentType { FullTime, PartTime, Contract, Internship }
 

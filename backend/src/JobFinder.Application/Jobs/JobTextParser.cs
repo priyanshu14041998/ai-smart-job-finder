@@ -8,7 +8,7 @@ public static partial class JobTextParser
 {
     private static readonly (string City, string Pattern)[] Cities =
     [
-        ("Bengaluru", "Bengaluru|Bangalore"), ("Hyderabad", "Hyderabad"), ("Pune", "Pune"), ("Mumbai", "Mumbai"),
+        ("Bengaluru", "Bengaluru|Bangalore"), ("Hyderabad", "Hyderabad|Secunderabad"), ("Pune", "Pune"), ("Mumbai", "Mumbai"),
         ("Chennai", "Chennai"), ("Gurugram", "Gurugram|Gurgaon"), ("Noida", "Noida"), ("Delhi", "Delhi"),
         ("Kolkata", "Kolkata"), ("Ahmedabad", "Ahmedabad"), ("Jaipur", "Jaipur"), ("Kochi", "Kochi|Cochin"),
         ("Coimbatore", "Coimbatore"), ("Indore", "Indore"), ("Chandigarh", "Chandigarh"), ("Mohali", "Mohali"),
